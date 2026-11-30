@@ -46,15 +46,28 @@ PlasmoidItem {
             property string timeCharacter: plasmoid.configuration.time_character
             property string dateFormat: plasmoid.configuration.date_format
             
+            property bool useTurkishDates: plasmoid.configuration.use_turkish_dates
+
+            function formatDate(date, format) {
+                if (!useTurkishDates)
+                    return Qt.formatDate(date, format).toUpperCase()
+                // Turkish distinguishes dotted i from dotless ı in uppercase.
+                return date.toLocaleDateString(Qt.locale("tr_TR"), format).replace(/i/g, "İ").toUpperCase()
+            }
+
+            onUseTurkishDatesChanged: dataChanged()
             onUse24HourFormatChanged: dataChanged()
             onTimeCharacterChanged: dataChanged()
             onDateFormatChanged: dataChanged()
 
             onDataChanged: {
                 var time_format = use24HourFormat ? "hh:mm" : "hh:mm AP"
-                var curDate = dataSource.data["Local"]["DateTime"]
-                display_day.text = Qt.formatDate(curDate, "dddd").toUpperCase()
-                display_date.text = Qt.formatDate(curDate, dateFormat).toUpperCase()
+                var local = dataSource.data["Local"]
+                if (!local || !local.DateTime)
+                    return
+                var curDate = local.DateTime
+                display_day.weekday = formatDate(curDate, "dddd")
+                display_date.text = formatDate(curDate, dateFormat)
                 display_time.text = timeCharacter + " " + Qt.formatTime(curDate, time_format) + " " + timeCharacter
             }
 
@@ -70,8 +83,9 @@ PlasmoidItem {
             spacing: 5
 
             // The day ("Tuesday", "Wednesday" etc..)
-            PlasmaComponents.Label {
+            TurkishDayLabel {
                 id: display_day
+                useTurkishMarks: dataSource.useTurkishDates
                 
                 // visible
                 visible: plasmoid.configuration.show_day
