@@ -8,6 +8,7 @@ Kirigami.ScrollablePage {
     id: appearancePage
     
     // properties
+    property alias cfg_use_turkish_dates: turkishDates.checked
     property alias cfg_show_day: showDay.checked
     property alias cfg_show_date: showDate.checked
     property alias cfg_show_time: showTime.checked
@@ -35,6 +36,10 @@ Kirigami.ScrollablePage {
             CheckBox {
                 id: showDay
             }
+        }
+        CheckBox {
+            id: turkishDates
+            text: i18n("Use Turkish day and month names")
         }
         NumberField {
             id: dayFontSize
