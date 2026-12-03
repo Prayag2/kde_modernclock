@@ -45,6 +45,15 @@
         <entry name="day_font_color" type="Color">
             <default>#FFFFFF</default>
         </entry>
+        <entry name="day_gradient" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="day_gradient_auto" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="day_gradient_end_color" type="Color">
+            <default>#4D96FF</default>
+        </entry>
         <entry name="use_24_hour_format" type="Bool">
             <default>false</default>
         </entry>

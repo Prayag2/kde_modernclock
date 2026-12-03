@@ -8,9 +8,10 @@ import org.kde.kquickcontrols 2.0 as KQControls
 RowLayout {
     id: root
     property var color;
+    property string label: i18n("Font Color")
 
     Label {
-        text: i18n("Font Color")
+        text: root.label
     }             
     KQControls.ColorButton {
       id: colorbutton
