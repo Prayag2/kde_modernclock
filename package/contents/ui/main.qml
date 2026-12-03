@@ -22,6 +22,17 @@ PlasmoidItem {
         id: font_poppins
         source: "../fonts/Poppins.ttf"
     }
+
+    // Current wallpaper image, used when the day gradient follows the wallpaper.
+    readonly property url wallpaperSource: {
+        try {
+            const containment = plasmoid.containment;
+            const wallpaper = containment ? containment.wallpaperGraphicsObject : null;
+            return (wallpaper && wallpaper.configuration) ? wallpaper.configuration.Image : "";
+        } catch (e) {
+            return "";
+        }
+    }
     
 
     // setting preferred size
@@ -70,7 +81,7 @@ PlasmoidItem {
             spacing: 5
 
             // The day ("Tuesday", "Wednesday" etc..)
-            PlasmaComponents.Label {
+            GradientText {
                 id: display_day
                 
                 // visible
@@ -81,6 +92,14 @@ PlasmoidItem {
                 font.letterSpacing: plasmoid.configuration.day_letter_spacing
                 font.family: font_anurati.name
                 color: plasmoid.configuration.day_font_color
+
+                // gradient settings
+                gradientEnabled: plasmoid.configuration.day_gradient
+                gradientStartColor: plasmoid.configuration.day_font_color
+                gradientEndColor: plasmoid.configuration.day_gradient_end_color
+                autoColors: plasmoid.configuration.day_gradient_auto
+                wallpaperSource: root.wallpaperSource
+
                 anchors.horizontalCenter: parent.horizontalCenter
                 horizontalAlignment: Text.AlignHCenter 
             }

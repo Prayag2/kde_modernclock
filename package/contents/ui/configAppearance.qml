@@ -16,6 +16,9 @@ Kirigami.ScrollablePage {
     property alias cfg_time_font_size: timeFontSize.value
     property alias cfg_day_letter_spacing: dayLetterSpacing.value
     property alias cfg_day_font_color: dayFontColor.color
+    property alias cfg_day_gradient: dayGradient.checked
+    property alias cfg_day_gradient_auto: dayGradientAuto.checked
+    property alias cfg_day_gradient_end_color: dayGradientEndColor.color
     property alias cfg_date_letter_spacing: dateLetterSpacing.value
     property alias cfg_time_letter_spacing: timeLetterSpacing.value
     property alias cfg_time_font_color: timeFontColor.color
@@ -44,9 +47,35 @@ Kirigami.ScrollablePage {
             id: dayLetterSpacing
             label: i18n("Letter Spacing")
         }
+        RowLayout {
+            Label {
+                text: i18n("Gradient")
+            }
+            CheckBox {
+                id: dayGradient
+            }
+        }
+        RowLayout {
+            visible: dayGradient.checked
+            Label {
+                text: i18n("Use wallpaper colors")
+            }
+            CheckBox {
+                id: dayGradientAuto
+            }
+        }
         ColorDial {
             id: dayFontColor
+            label: !dayGradient.checked ? i18n("Font Color")
+                : dayGradientAuto.checked ? i18n("Fallback Start Color")
+                : i18n("Gradient Start Color")
             color: cfg_day_font_color
+        }
+        ColorDial {
+            id: dayGradientEndColor
+            label: dayGradientAuto.checked ? i18n("Fallback End Color") : i18n("Gradient End Color")
+            color: cfg_day_gradient_end_color
+            visible: dayGradient.checked
         }
         Title {
             title: i18n("Date")
